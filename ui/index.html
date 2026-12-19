@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'none';"
+    />
+    <title>Bitcoin &amp; Applied Cryptography Academy</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <span class="badge">OFFLINE</span>
+        <h1>Bitcoin &amp; Applied Cryptography Academy</h1>
+      </div>
+      <div class="progress-panel" aria-live="polite">
+        <div class="progress-meta">
+          <span id="progress-label">0 / 6 modules completed (0%)</span>
+          <span id="progress-minutes">0 / 255 min</span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="progress-actions">
+          <button type="button" id="reset-progress-btn" class="btn-link">Reset Progress</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="Course chapters">
+        <h2 class="sidebar-title">Syllabus</h2>
+        <nav id="chapter-list" class="chapter-list"></nav>
+      </aside>
+
+      <section class="content" aria-live="polite">
+        <article id="module-view" class="module-card">
+          <div class="module-header">
+            <span id="module-id" class="module-id">Module 01</span>
+            <span id="module-duration" class="module-duration">35 min</span>
+          </div>
+          <h2 id="module-title" class="module-title">Loading module…</h2>
+          <p id="module-summary" class="module-summary"></p>
+
+          <section class="section-block">
+            <h3>Key Concepts</h3>
+            <ul id="module-concepts" class="concept-list"></ul>
+          </section>
+
+          <section class="section-block textbook-block" aria-label="Chapter reading">
+            <h3>Chapter Reading</h3>
+            <div id="module-sections" class="textbook-sections"></div>
+          </section>
+
+          <section class="section-block">
+            <h3>Companion Lab</h3>
+            <div class="lab-box">
+              <code id="module-lab"></code>
+              <button type="button" id="copy-lab-btn" class="btn-copy" aria-label="Copy lab command">Copy Lab Command</button>
+            </div>
+          </section>
+
+          <section class="section-block quiz-block">
+            <h3>Self-Check Quiz</h3>
+            <p id="quiz-question" class="quiz-question"></p>
+            <div id="quiz-options" class="quiz-options"></div>
+            <div class="quiz-actions">
+              <button type="button" id="check-answer-btn" class="btn-primary">Check Answer</button>
+              <button type="button" id="mark-complete-btn" class="btn-secondary">Mark Complete</button>
+            </div>
+            <div id="quiz-feedback" class="quiz-feedback" hidden></div>
+          </section>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
