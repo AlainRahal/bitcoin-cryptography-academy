@@ -1,0 +1,33 @@
+{
+  "name": "bitcoin-cryptography-academy",
+  "version": "1.0.0",
+  "description": "Zero-dependency, offline interactive 6-module Bitcoin & Applied Cryptography curriculum with CLI and ES Module API.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alain Rahal",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "btc-academy": "./src/cli.js"
+  },
+  "exports": {
+    "./curriculum": "./src/curriculum.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js list",
+    "test": "node --test",
+    "ci": "node --test && node src/cli.js list && node src/cli.js progress"
+  },
+  "keywords": [
+    "bitcoin",
+    "cryptography",
+    "education",
+    "curriculum",
+    "secp256k1",
+    "bip-173",
+    "bip-350",
+    "bip-360",
+    "zero-dependency"
+  ]
+}
