@@ -7,9 +7,9 @@ import {
   getCourseProgress
 } from '../src/curriculum.js';
 
-test('MODULES contains 7 complete modules matching required schema', () => {
-  assert.equal(MODULES.length, 7);
-  const expectedIds = ['01', '02', '03', '04', '05', '06', '07'];
+test('MODULES contains 8 complete modules matching required schema', () => {
+  assert.equal(MODULES.length, 8);
+  const expectedIds = ['01', '02', '03', '04', '05', '06', '07', '08'];
   assert.deepEqual(
     MODULES.map((m) => m.id),
     expectedIds
@@ -55,19 +55,19 @@ test('scoreQuiz evaluates correct and incorrect answers accurately', () => {
 test('getCourseProgress calculates counts, deduplicates, and ignores unknown IDs', () => {
   const empty = getCourseProgress();
   assert.equal(empty.completedCount, 0);
-  assert.equal(empty.totalModules, 7);
-  assert.equal(empty.remainingCount, 7);
+  assert.equal(empty.totalModules, 8);
+  assert.equal(empty.remainingCount, 8);
   assert.equal(empty.percent, 0);
 
   const partial = getCourseProgress(['01', '01', '03', '99', 'invalid']);
   assert.deepEqual(partial.completedIds, ['01', '03']);
   assert.equal(partial.completedCount, 2);
-  assert.equal(partial.remainingCount, 5);
-  assert.equal(partial.percent, 29);
+  assert.equal(partial.remainingCount, 6);
+  assert.equal(partial.percent, 25);
   assert.equal(partial.completedMinutes, 75);
 
-  const full = getCourseProgress(['01', '02', '03', '04', '05', '06', '07']);
-  assert.equal(full.completedCount, 7);
+  const full = getCourseProgress(['01', '02', '03', '04', '05', '06', '07', '08']);
+  assert.equal(full.completedCount, 8);
   assert.equal(full.percent, 100);
   assert.equal(full.completedMinutes, full.totalMinutes);
 });
