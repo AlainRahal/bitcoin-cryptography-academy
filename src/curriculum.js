@@ -279,6 +279,54 @@ export const MODULES = Object.freeze([
       explanation:
         'Grover’s algorithm reduces unstructured brute-force search from O(2^n) to O(2^(n/2)), halving effective bit security (e.g., 256-bit to ~128-bit) rather than breaking it exponentially like Shor’s algorithm breaks ECDSA/Schnorr.'
     })
+  }),
+  Object.freeze({
+    id: '07',
+    title: 'Lightning Network: HTLCs & Sphinx Onion Routing',
+    durationMinutes: 40,
+    summary:
+      'How Layer 2 payment channels use 2-of-2 multisig funding, Hash Time-Locked Contracts (HTLCs), revocation keys, and Sphinx onion encryption to route instant off-chain payments.',
+    keyConcepts: Object.freeze([
+      '2-of-2 Funding Output & Commitment Transactions',
+      'Hash Time-Locked Contracts (HTLC) Preimage & CLTV',
+      'Revocation Keys & Breach Remedy Penalties',
+      'Sphinx Onion Routing & Per-Hop Shared Secrets'
+    ]),
+    sections: Object.freeze([
+      Object.freeze({
+        heading: '1. Payment Channels & Commitment Transactions',
+        body:
+          'A Lightning channel locks funds on-chain in a 2-of-2 funding output (P2WSH or Taproot). Both peers exchange signed commitment transactions off-chain that represent the latest balance split; only opening, closing, or disputing a channel touches the Bitcoin base layer.',
+        codeExample:
+          'funding_outpoint (2-of-2 multisig)\n  ├─ commitment_tx_n (Alice: 0.60 BTC, Bob: 0.40 BTC)\n  └─ old state n-1 invalidated via revocation key'
+      }),
+      Object.freeze({
+        heading: '2. Hash Time-Locked Contracts (HTLCs)',
+        body:
+          'Multi-hop payments stay atomic without trusting intermediate nodes. The receiver generates a secret preimage R and shares H = SHA-256(R). Each hop locks funds until either R is revealed (claim path) or a decreasing CLTV timelock expires (refund path).',
+        codeExample:
+          'OP_IF\n  OP_SHA256 <H> OP_EQUALVERIFY <receiver_pubkey> OP_CHECKSIG\nOP_ELSE\n  <cltv_expiry> OP_CHECKLOCKTIMEVERIFY OP_DROP <sender_pubkey> OP_CHECKSIG\nOP_ENDIF'
+      }),
+      Object.freeze({
+        heading: '3. Sphinx Onion Routing',
+        body:
+          'Each routing hop only decrypts its own fixed-size layer using an ephemeral secp256k1 ECDH shared secret, learning solely the previous hop, next hop, amount, and CLTV delta—never the sender, final recipient, or total route length.'
+      })
+    ]),
+    labCommand: 'node src/cli.js module 07',
+    quiz: Object.freeze({
+      question:
+        'Why do HTLC timelocks (CLTV) decrease at each hop from sender to receiver along a Lightning route?',
+      options: Object.freeze([
+        'To give intermediate nodes time to claim upstream funds after learning the preimage R before their own timeout expires',
+        'To make the final receiver wait longer than intermediate nodes',
+        'To reduce the size of the SHA-256 preimage hash',
+        'To eliminate the need for a 2-of-2 funding transaction'
+      ]),
+      answerIndex: 0,
+      explanation:
+        'Each intermediate node must have a safe time window (cltv_expiry_delta) to claim its incoming HTLC after the outgoing hop settles with preimage R.'
+    })
   })
 ]);
 
