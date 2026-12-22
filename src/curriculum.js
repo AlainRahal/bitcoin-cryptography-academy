@@ -327,6 +327,53 @@ export const MODULES = Object.freeze([
       explanation:
         'Each intermediate node must have a safe time window (cltv_expiry_delta) to claim its incoming HTLC after the outgoing hop settles with preimage R.'
     })
+  }),
+  Object.freeze({
+    id: '08',
+    title: 'Miniscript & Output Descriptors',
+    durationMinutes: 40,
+    summary:
+      'How modern Bitcoin wallets describe exact spending conditions using human-readable Output Descriptors (BIP-380–386) and composable Miniscript policies with static safety guarantees.',
+    keyConcepts: Object.freeze([
+      'Output Descriptors (wpkh, wsh, tr)',
+      'Miniscript Policy Compilation & Static Analysis',
+      'Multisig & Timelocked Recovery Inheritance',
+      'Checksums & Wallet Backup Portability'
+    ]),
+    sections: Object.freeze([
+      Object.freeze({
+        heading: '1. Why Seed Phrases Alone Are Not Enough',
+        body:
+          'A BIP-39 mnemonic generates private keys, but it does not record which script template or derivation path created your addresses. Output descriptors (BIP-380 through BIP-386) encode both the keys and the exact spending script with an 8-character error-detecting checksum.',
+        codeExample:
+          'wpkh([deadbeef/84h/0h/0h]xpub.../0/*)#checksum'
+      }),
+      Object.freeze({
+        heading: '2. Composable Miniscript Spending Policies',
+        body:
+          'Miniscript compiles high-level policies—such as 2-of-3 multisig falling back to a 1-of-2 recovery path after 1 year—into safe, non-malleable Bitcoin Script with verifiable worst-case witness weight and fee bounds.',
+        codeExample:
+          'or_d(\n  multi(2, A, B, C),\n  and_v(v:older(52560), pk(Recovery))\n)'
+      }),
+      Object.freeze({
+        heading: '3. Taproot Script Trees (BIP-386 tr())',
+        body:
+          'Under Taproot, complex Miniscript fallback branches sit inside a MAST Merkle tree. Cooperative spends use the compact key-path, keeping unspent recovery conditions completely private until needed.'
+      })
+    ]),
+    labCommand: 'node src/cli.js module 08',
+    quiz: Object.freeze({
+      question: 'What critical piece of information does a BIP-380 Output Descriptor capture that a raw BIP-39 seed phrase does not?',
+      options: Object.freeze([
+        'The exact script template, derivation path, and multisig/timelock policy needed to reconstruct wallet addresses',
+        'The current Bitcoin mempool fee rate',
+        'The IP address of a Lightning routing node',
+        'The plaintext password of the hardware wallet'
+      ]),
+      answerIndex: 0,
+      explanation:
+        'A seed phrase derives keys only; output descriptors record the script type, derivation paths, participating cosigners, and spending policy required for unambiguous recovery.'
+    })
   })
 ]);
 
