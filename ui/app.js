@@ -254,6 +254,30 @@ resetProgressBtn.addEventListener('click', () => {
   markCompleteBtn.textContent = 'Mark Complete';
 });
 
+const exportSummaryBtn = document.getElementById('export-summary-btn');
+if (exportSummaryBtn) {
+  exportSummaryBtn.addEventListener('click', () => {
+    const progress = getCourseProgress(Array.from(completedIds));
+    const lines = [
+      '# Bitcoin & Applied Cryptography Academy — Study Summary',
+      '',
+      `Progress: ${progress.completedCount} / ${progress.totalModules} modules (${progress.percent}%)`,
+      `Time completed: ${progress.completedMinutes} / ${progress.totalMinutes} min`,
+      '',
+      '## Modules',
+      ...MODULES.map((m) => `- [${completedIds.has(m.id) ? 'x' : ' '}] Module ${m.id}: ${m.title} (${m.durationMinutes} min)`),
+      '',
+    ];
+    const blob = new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = 'bitcoin-academy-study-summary.md';
+    link.click();
+    URL.revokeObjectURL(url);
+  });
+}
+
 function render() {
   renderProgress();
   renderSidebar();
